@@ -34,12 +34,3 @@ export function useReveal() {
 
   return ref;
 }
-
-// Mouse-follow spotlight: sets --mx / --my on the hovered element so CSS
-// can draw a glow under the cursor.
-export function spotlight(event) {
-  const el = event.currentTarget;
-  const rect = el.getBoundingClientRect();
-  el.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-  el.style.setProperty('--my', `${event.clientY - rect.top}px`);
-}

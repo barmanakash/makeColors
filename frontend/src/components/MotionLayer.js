@@ -5,8 +5,6 @@ import { useLocation } from 'react-router-dom';
 // each page component:
 //   - scroll-reveal animation for cards, headings, steps, form fields...
 //   - a scroll progress bar and a back-to-top button
-//   - a soft glow that follows the cursor (desktop only)
-//   - a mouse-follow spotlight on cards (sets --mx / --my for the CSS)
 
 // Everything in this list fades/slides in as it enters the viewport.
 const REVEAL_SELECTOR = [
@@ -28,19 +26,9 @@ const REVEAL_SELECTOR = [
   '.footer-bottom',
 ].join(', ');
 
-// Cards that get the cursor spotlight.
-const SPOT_SELECTOR = [
-  '.service-card',
-  '.about-card',
-  '.about-value',
-  '.about-figure',
-  '.about-toolkit-group',
-].join(', ');
-
 function MotionLayer() {
   const { pathname } = useLocation();
   const barRef = useRef(null);
-  const glowRef = useRef(null);
   const observerRef = useRef(null);
   const [showTop, setShowTop] = useState(false);
 
@@ -127,59 +115,11 @@ function MotionLayer() {
     };
   }, [pathname]);
 
-  // Cursor glow + card spotlight
-  useEffect(() => {
-    const finePointer = window.matchMedia(
-      '(hover: hover) and (pointer: fine)'
-    ).matches;
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-
-    const onMove = (event) => {
-      if (finePointer && glowRef.current) {
-        x = event.clientX;
-        y = event.clientY;
-        glowRef.current.classList.add('is-on');
-        if (!frame) {
-          frame = requestAnimationFrame(() => {
-            frame = 0;
-            if (glowRef.current) {
-              glowRef.current.style.transform = `translate3d(${x - 210}px, ${
-                y - 210
-              }px, 0)`;
-            }
-          });
-        }
-      }
-
-      const card = event.target.closest && event.target.closest(SPOT_SELECTOR);
-      if (card) {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-      }
-    };
-
-    const onLeave = () => {
-      if (glowRef.current) glowRef.current.classList.remove('is-on');
-    };
-
-    window.addEventListener('mousemove', onMove, { passive: true });
-    document.addEventListener('mouseleave', onLeave);
-    return () => {
-      window.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseleave', onLeave);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
     <>
       <div className="scroll-progress" aria-hidden="true">
         <span ref={barRef} />
       </div>
-      <div className="cursor-glow" ref={glowRef} aria-hidden="true" />
       <button
         type="button"
         className={`to-top${showTop ? ' is-shown' : ''}`}

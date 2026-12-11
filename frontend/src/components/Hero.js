@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import HeroStudio from './HeroStudio';
-import { spotlight } from '../hooks/useReveal';
 
 const WORDS = ['thinks', 'learns', 'scales', 'converts'];
 
@@ -17,12 +16,7 @@ function Hero() {
   }, []);
 
   return (
-    <section className="hero" id="top" onMouseMove={spotlight}>
-      <div className="hero-glow" aria-hidden="true" />
-      <span className="hero-orb hero-orb--one" aria-hidden="true" />
-      <span className="hero-orb hero-orb--two" aria-hidden="true" />
-      <span className="hero-orb hero-orb--three" aria-hidden="true" />
-
+    <section className="hero" id="top">
       <div className="container">
         <div className="hero-copy">
           <span className="eyebrow hero-pill reveal">

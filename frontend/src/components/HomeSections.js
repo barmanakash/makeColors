@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SERVICES } from '../data/services';
-import { spotlight } from '../hooks/useReveal';
 
 /* ---------------------------------------------------------------- */
 /* Marquee ticker                                                    */
@@ -107,7 +106,6 @@ export function Stats() {
               className="stat reveal"
               style={{ '--d': `${i * 90}ms` }}
               key={stat.label}
-              onMouseMove={spotlight}
             >
               <strong>
                 <Counter to={stat.value} suffix={stat.suffix} />
@@ -157,7 +155,6 @@ export function HomeServices() {
               to={`/services#${service.slug}`}
               className={`home-service home-service--${service.accent} reveal`}
               style={{ '--d': `${(i % 3) * 90}ms` }}
-              onMouseMove={spotlight}
               key={service.slug}
             >
               <span className="home-service-code">{service.code}</span>
@@ -265,7 +262,6 @@ export function Showcase() {
             <article
               className="showcase-card reveal"
               style={{ '--d': `${i * 110}ms` }}
-              onMouseMove={spotlight}
               key={item.title}
             >
               <div className="showcase-visual">
@@ -326,7 +322,6 @@ export function WhyUs() {
             <div
               className="why-item reveal"
               style={{ '--d': `${i * 90}ms` }}
-              onMouseMove={spotlight}
               key={reason.title}
             >
               <span className="why-num">0{i + 1}</span>
@@ -472,7 +467,7 @@ export function HomeCta() {
   return (
     <section className="home-section home-cta-section">
       <div className="container">
-        <div className="home-cta reveal" onMouseMove={spotlight}>
+        <div className="home-cta reveal">
           <span className="eyebrow">Let&rsquo;s work together</span>
           <h2>
             Have a project that needs a frontend, a backend, and an AI layer

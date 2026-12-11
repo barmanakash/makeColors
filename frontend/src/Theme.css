@@ -12,10 +12,10 @@
 html[data-theme='light'] {
   color-scheme: light;
 
-  --bg: #f5f7fc;
-  --surface: #ffffff;
+  --bg: #ffffff;
+  --surface: #f6f8fd;
   --surface-hover: #eef2fb;
-  --border: #dbe1ee;
+  --border: #d8dfed;
   --ink: #101424;
   --muted: #586179;
   --amber: #2f62f0; /* brand blue, a touch deeper for contrast on white */
@@ -123,12 +123,7 @@ html[data-theme='light'] :focus-visible {
 }
 
 html[data-theme='light'] .App {
-  background-image: radial-gradient(
-      ellipse 900px 480px at 50% 0%,
-      rgba(47, 98, 240, 0.11),
-      transparent 68%
-    ),
-    radial-gradient(circle, rgba(80, 95, 130, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(80, 95, 130, 0.15) 1px, transparent 1px);
 }
 
 /* Buttons */
@@ -146,7 +141,7 @@ html[data-theme='light'] .btn-secondary:hover {
 
 /* Navbar */
 html[data-theme='light'] .navbar {
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(255, 255, 255, 0.85);
   box-shadow: 0 10px 30px rgba(40, 60, 120, 0.1);
 }
 
@@ -174,16 +169,6 @@ html[data-theme='light'] .to-top {
 
 html[data-theme='light'] .to-top:hover {
   color: #fff;
-}
-
-/* Cursor glow is subtler on white */
-html[data-theme='light'] .cursor-glow {
-  background: radial-gradient(
-    circle,
-    rgba(47, 98, 240, 0.1),
-    rgba(23, 143, 128, 0.04) 45%,
-    transparent 70%
-  );
 }
 
 /* Forms */
@@ -229,23 +214,11 @@ html[data-theme='light'] .about-chips span:hover {
 
 /* Home page */
 html[data-theme='light'] .hero-pill {
-  background: rgba(255, 255, 255, 0.85);
-}
-
-html[data-theme='light'] .hero-orb--one {
-  opacity: 0.3;
-}
-
-html[data-theme='light'] .hero-orb--two {
-  opacity: 0.22;
-}
-
-html[data-theme='light'] .hero-orb--three {
-  opacity: 0.14;
+  background: #f6f8fd;
 }
 
 html[data-theme='light'] .marquee {
-  background: rgba(255, 255, 255, 0.72);
+  background: #f6f8fd;
 }
 
 html[data-theme='light'] .showcase-visual {
